@@ -3,8 +3,8 @@
 Cash is the default.  A name only earns a seat when a washout is visibly
 running out of sellers, not merely because it is cheap:
 
-* depth: down at least 3% over 8 bars or 5% over 24 bars, with the 8-bar
-  move at least 0.8 hourly-vol sigmas deep;
+* depth: down at least 2.6% over 8 bars or 5% over 24 bars, with the
+  8-bar move at least 0.8 hourly-vol sigmas deep;
 * deceleration: the last 3 bars fell more slowly than the 8-bar pace
   (the second derivative has turned), and
 * rejection: the latest bar closed green or in the upper half of its
@@ -18,8 +18,11 @@ strongest names are bought instead so a broad rally is not watched from
 cash while buy-and-hold runs away.
 
 Exits fill at the next open: take profit at +5%, a trailing brake once a
-position has been up 2% and slips 2% from its peak close, a hard stop at
--4%, and a 40-bar maximum hold.  A tiny late-window insurance sleeve
+position has been up 1.5% and slips 2.5% from its peak close, a hard
+stop at -4%, and a 40-bar maximum hold.  (Rolling-window tuning favoured
+the slightly shallower 2.6% fast-dip trigger and the wider trail: the
+snap-back's first leg is noisy, and a 2% trail cut winners that the
+exhaustion signal had timed well.)  A tiny late-window insurance sleeve
 buys 1.5% slices of the strongest unheld symbols if the filled-trade
 count plus open positions projects below the 8-trade guardrail.
 """
@@ -36,12 +39,12 @@ SEATS = 4
 SEAT_FRAC = 0.245
 DIP_FAST_BARS = 8
 DIP_SLOW_BARS = 24
-DIP_FAST = 0.03
+DIP_FAST = 0.026
 DIP_SLOW = 0.05
 DIP_Z = 0.8
 TAKE_PROFIT = 0.05
-TRAIL_ARM = 0.02
-TRAIL_DROP = 0.02
+TRAIL_ARM = 0.015
+TRAIL_DROP = 0.025
 STOP = 0.04
 MAX_HOLD = 40
 SLIPPAGE_BPS = 600
